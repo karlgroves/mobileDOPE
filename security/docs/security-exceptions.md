@@ -88,7 +88,7 @@ because it also destroys the record of what was and was not examined.
 
 ## Current register
 
-### npm audit — 2 advisories, expire 2026-11-24
+### npm audit — 2 advisories, expire 2026-12-29
 
 All 2 are transitive through the React Native / Expo build toolchain, in code paths
 the shipped app does not reach, and both are DoS-class (infinite loops in the
@@ -106,6 +106,10 @@ ships a dependency set that resolves them. Both are the one `image-size` 1.2.1 c
 that `metro` 0.83 requires with `^1.0.2`. The fix is 2.0.3, but 2.x no longer accepts a
 file path, and metro's `Assets.js` passes one, so an override would break asset
 processing. Metro 0.88 no longer depends on `image-size`.
+
+Both lapsed on 2026-11-24 and were renewed on 2026-11-29 for 30 days, to 2026-12-29
+(karlgroves). The reason was re-checked, not carried over: Expo SDK 55 still pins
+`metro` 0.83. They come off when the Expo SDK upgrade in #253 lands.
 
 `npm run security:audit` fails the moment a new advisory appears that is not on that
 list, which is the property that matters.

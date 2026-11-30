@@ -29,7 +29,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Expo's nested `zod` 3.25.76 copy, which kept GHSA-mrhx-c7xc-m3w5 (high) in
   `npm audit`, is replaced by an override to `zod` 4.6.7. No 3.x release fixes
   the advisory. Its waiver, expired on 2026-11-24, is removed rather than
-  renewed. The two `image-size` waivers are unchanged.
+  renewed.
+- The two `image-size` waivers (GHSA-5p2g-fcmc-qvqq, GHSA-w3rx-r6r6-pgpr),
+  expired on 2026-11-24, are renewed for 30 days to 2026-12-29. Expo SDK 55 pins
+  `metro` 0.83, which needs the `image-size` 1.x file-path API, so no override
+  fixes them. The Expo SDK upgrade that removes `image-size` is #253.
 
 ## [1.2.0] - 2026-11-09
 

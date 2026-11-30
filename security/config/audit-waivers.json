@@ -5,21 +5,21 @@
       "id": "GHSA-5p2g-fcmc-qvqq",
       "package": "image-size",
       "severity": "high",
-      "reason": "Transitive through Expo asset processing at build time, on images committed to this repository. The app decodes no untrusted image dimensions. Advisory: image-size: JXL and HEIF parsers allow denial of service through infinite loops",
+      "reason": "Renewed 2026-11-29 for 30 days (karlgroves). Expo SDK 55 pins metro 0.83, which requires image-size ^1.0.2 and passes it a file path; image-size 2.0.3 (the fix) dropped the path API, so an override breaks asset processing. Reached only on the dev-server and build-time asset path, on images committed to this repository; the shipped app decodes no untrusted image dimensions. Removal requires the Expo SDK upgrade whose metro (0.88+) no longer depends on image-size, tracked in #253. Advisory: image-size: JXL and HEIF parsers allow denial of service through infinite loops",
       "disposition": "blocked-on-upstream",
       "owner": "karlgroves",
-      "expires": "2026-11-24",
-      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/45"
+      "expires": "2026-12-29",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/253"
     },
     {
       "id": "GHSA-w3rx-r6r6-pgpr",
       "package": "image-size",
       "severity": "high",
-      "reason": "Transitive through Expo asset processing at build time, on images committed to this repository. The app decodes no untrusted image dimensions. Advisory: image-size: ICNS parser allows denial of service through an infinite loop",
+      "reason": "Renewed 2026-11-29 for 30 days (karlgroves). Expo SDK 55 pins metro 0.83, which requires image-size ^1.0.2 and passes it a file path; image-size 2.0.3 (the fix) dropped the path API, so an override breaks asset processing. Reached only on the dev-server and build-time asset path, on images committed to this repository; the shipped app decodes no untrusted image dimensions. Removal requires the Expo SDK upgrade whose metro (0.88+) no longer depends on image-size, tracked in #253. Advisory: image-size: ICNS parser allows denial of service through an infinite loop",
       "disposition": "blocked-on-upstream",
       "owner": "karlgroves",
-      "expires": "2026-11-24",
-      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/45"
+      "expires": "2026-12-29",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/253"
     }
   ]
 }
