@@ -24,6 +24,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Unit instead of always starting at yards. Choosing a unit by hand still wins,
   and an edited log keeps the unit it was saved in.
 
+### Security
+
+- Expo's nested `zod` 3.25.76 copy, which kept GHSA-mrhx-c7xc-m3w5 (high) in
+  `npm audit`, is replaced by an override to `zod` 4.6.7. No 3.x release fixes
+  the advisory. Its waiver, expired on 2026-11-24, is removed rather than
+  renewed. The two `image-size` waivers are unchanged.
+
 ## [1.2.0] - 2026-11-09
 
 A feature release built on your own logged DOPE: the solution can now be

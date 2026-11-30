@@ -88,11 +88,11 @@ because it also destroys the record of what was and was not examined.
 
 ## Current register
 
-### npm audit — 3 advisories, expire 2026-11-24
+### npm audit — 2 advisories, expire 2026-11-24
 
-All 3 are transitive through the React Native / Expo build toolchain, in code paths
-the shipped app does not reach, and all three are DoS-class (quadratic parsing,
-unbounded recursion, unbounded memory). The compensating control is structural rather
+All 2 are transitive through the React Native / Expo build toolchain, in code paths
+the shipped app does not reach, and both are DoS-class (infinite loops in the
+`image-size` JXL, HEIF and ICNS parsers). The compensating control is structural rather
 than procedural: **this app has no network layer**, issues no requests, runs no
 server, and parses no untrusted input except a user-selected import file, which has
 its own allowlist and adversarial test suite
@@ -101,11 +101,11 @@ its own allowlist and adversarial test suite
 Full detail, per advisory, is in `security/config/audit-waivers.json`. They are listed
 there and not duplicated here so there is exactly one place to update.
 
-Disposition for 3 of the 3 is `blocked-on-upstream`: they clear when the toolchain
-ships a dependency set that resolves them. `zod` (GHSA-mrhx-c7xc-m3w5) is the shape for
-the copy that matters: the dev copy is already past the 4.6.6 fix, but Expo's nested
-3.x copy keeps the advisory reported and npm's only offered fix is `expo` 51.0.39, a
-semver-major **downgrade** from the SDK 55 this project is on.
+Disposition for 2 of the 2 is `blocked-on-upstream`: they clear when the toolchain
+ships a dependency set that resolves them. Both are the one `image-size` 1.2.1 copy
+that `metro` 0.83 requires with `^1.0.2`. The fix is 2.0.3, but 2.x no longer accepts a
+file path, and metro's `Assets.js` passes one, so an override would break asset
+processing. Metro 0.88 no longer depends on `image-size`.
 
 `npm run security:audit` fails the moment a new advisory appears that is not on that
 list, which is the property that matters.
@@ -122,6 +122,11 @@ outright — `tar` ×3, `shell-quote` ×2, `nanoid`, `ws`, `form-data` and `ip-a
 moving the toolchain forward rather than by renewing anything. That is the
 `blocked-on-upstream` disposition doing what it says: the waivers were removed, not
 re-dated.
+
+It fell from 3 to 2 when a `zod` override (`"zod": "4.6.7"` in `package.json`)
+replaced Expo's nested 3.25.76 copy, which had kept GHSA-mrhx-c7xc-m3w5 reported. No
+3.x release fixes it, and `@expo/cli` uses only `z.object`, `z.string`, `z.enum` and
+other APIs that 4.x keeps. The waiver was removed, not re-dated.
 
 It then moved again, in both directions at once. `braces`
 (GHSA-vfj7-8cjw-p6xm, #170) **was withdrawn upstream** on 2026-10-23 and is no longer
