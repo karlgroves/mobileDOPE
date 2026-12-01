@@ -26,6 +26,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- `cross-spawn` moves from 7.0.6 to 7.1.2 by a lockfile-only update, clearing
+  GHSA-ghv9-86vm-4v8m (critical; command injection when spawning batch files on
+  Windows). It is the only copy in the tree, reached through build and test
+  tooling (ESLint, Jest, Expo CLI, npm-run-all2); nothing in the app bundle
+  uses it.
 - Expo's nested `zod` 3.25.76 copy, which kept GHSA-mrhx-c7xc-m3w5 (high) in
   `npm audit`, is replaced by an override to `zod` 4.6.7. No 3.x release fixes
   the advisory. Its waiver, expired on 2026-11-24, is removed rather than
