@@ -24,6 +24,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Unit instead of always starting at yards. Choosing a unit by hand still wins,
   and an edited log keeps the unit it was saved in.
 
+### Security
+
+- `cross-spawn` moves from 7.0.6 to 7.1.2 by a lockfile-only update, clearing
+  GHSA-ghv9-86vm-4v8m (critical; command injection when spawning batch files on
+  Windows). It is the only copy in the tree, reached through build and test
+  tooling (ESLint, Jest, Expo CLI, npm-run-all2); nothing in the app bundle
+  uses it.
+- Expo's nested `zod` 3.25.76 copy, which kept GHSA-mrhx-c7xc-m3w5 (high) in
+  `npm audit`, is replaced by an override to `zod` 4.6.7. No 3.x release fixes
+  the advisory. Its waiver, expired on 2026-11-24, is removed rather than
+  renewed.
+- The two `image-size` waivers (GHSA-5p2g-fcmc-qvqq, GHSA-w3rx-r6r6-pgpr),
+  expired on 2026-11-24, are renewed for 30 days to 2026-12-29. Expo SDK 55 pins
+  `metro` 0.83, which needs the `image-size` 1.x file-path API, so no override
+  fixes them. The Expo SDK upgrade that removes `image-size` is #253.
+- Every `ws` copy moves to a patched release in its own major (7.5.14, 8.23.1),
+  clearing GHSA-37g9-w4hg-h9qr, and `tar` moves to 7.5.24, clearing
+  GHSA-ph3c-p786-j4rp. The other 16 `tar` advisories are fixed only in `tar` 8,
+  which neither `pacote` nor `node-gyp` admits yet; they are waived for 30 days
+  to 2027-01-01, because `tar` is reached only by `npm run license:check`, which
+  reads installed packages and never extracts an archive (#258).
+
 ## [1.2.0] - 2026-11-09
 
 A feature release built on your own logged DOPE: the solution can now be
