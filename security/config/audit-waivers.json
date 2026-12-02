@@ -20,6 +20,166 @@
       "owner": "karlgroves",
       "expires": "2026-12-29",
       "tracking": "https://github.com/karlgroves/mobileDOPE/issues/253"
+    },
+    {
+      "id": "GHSA-25mm-r35j-6hgm",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-02 for 30 days (karlgroves, #258). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive, so no tar.x() / Parser call ever sees an untrusted tarball here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-mhqm-9wj8-w7r4",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-02 for 30 days (karlgroves, #258). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive, so no tar.x() / Parser call ever sees an untrusted tarball here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-jmj2-9c5q-vw73",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-02 for 30 days (karlgroves, #258). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive, so no tar.x() / Parser call ever sees an untrusted tarball here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-hqgx-p3r3-2cfg",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-02 for 30 days (karlgroves, #258). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive, so no tar.x() / Parser call ever sees an untrusted tarball here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-gvrf-jx37-rjv5",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-02 for 30 days (karlgroves, #258). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive, so no tar.x() / Parser call ever sees an untrusted tarball here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-6wwr-g865-f46r",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-02 for 30 days (karlgroves, #258). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive, so no tar.x() / Parser call ever sees an untrusted tarball here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar: Nested symlink target can escape node-tar extraction root",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-4pf9-5fpx-xmr6",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-02 for 30 days (karlgroves, #258). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive, so no tar.x() / Parser call ever sees an untrusted tarball here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-3wwj-8j6r-q339",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-02 for 30 days (karlgroves, #258). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive, so no tar.x() / Parser call ever sees an untrusted tarball here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-98v3-7xjr-fg83",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-02 for 30 days (karlgroves, #258). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive, so no tar.x() / Parser call ever sees an untrusted tarball here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-wpwg-r92p-fjjh",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-02 for 30 days (karlgroves, #258). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive, so no tar.x() / Parser call ever sees an untrusted tarball here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-rgjp-p5j7-w36x",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-02 for 30 days (karlgroves, #258). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive, so no tar.x() / Parser call ever sees an untrusted tarball here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-qv2w-fc3h-pm27",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-02 for 30 days (karlgroves, #258). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive, so no tar.x() / Parser call ever sees an untrusted tarball here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-mpg7-vg3p-wc3m",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-02 for 30 days (karlgroves, #258). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive, so no tar.x() / Parser call ever sees an untrusted tarball here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows)",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-ffhw-4r4q-5cwv",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-02 for 30 days (karlgroves, #258). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive, so no tar.x() / Parser call ever sees an untrusted tarball here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-7c32-79xj-j3jp",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-02 for 30 days (karlgroves, #258). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive, so no tar.x() / Parser call ever sees an untrusted tarball here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-72fp-85cc-g945",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-02 for 30 days (karlgroves, #258). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive, so no tar.x() / Parser call ever sees an untrusted tarball here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
     }
   ]
 }

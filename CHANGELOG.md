@@ -34,6 +34,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   expired on 2026-11-24, are renewed for 30 days to 2026-12-29. Expo SDK 55 pins
   `metro` 0.83, which needs the `image-size` 1.x file-path API, so no override
   fixes them. The Expo SDK upgrade that removes `image-size` is #253.
+- Every `ws` copy moves to a patched release in its own major (7.5.14, 8.23.1),
+  clearing GHSA-37g9-w4hg-h9qr, and `tar` moves to 7.5.24, clearing
+  GHSA-ph3c-p786-j4rp. The other 16 `tar` advisories are fixed only in `tar` 8,
+  which neither `pacote` nor `node-gyp` admits yet; they are waived for 30 days
+  to 2027-01-01, because `tar` is reached only by `npm run license:check`, which
+  reads installed packages and never extracts an archive (#258).
 
 ## [1.2.0] - 2026-11-09
 

@@ -88,28 +88,43 @@ because it also destroys the record of what was and was not examined.
 
 ## Current register
 
-### npm audit — 2 advisories, expire 2026-12-29
+### npm audit — 18 advisories, expire 2026-12-29 and 2027-01-01
 
-All 2 are transitive through the React Native / Expo build toolchain, in code paths
-the shipped app does not reach, and both are DoS-class (infinite loops in the
-`image-size` JXL, HEIF and ICNS parsers). The compensating control is structural rather
-than procedural: **this app has no network layer**, issues no requests, runs no
-server, and parses no untrusted input except a user-selected import file, which has
-its own allowlist and adversarial test suite
+All 18 are transitive through build or development tooling, in code paths the shipped
+app does not reach. Two are DoS-class infinite loops in the `image-size` JXL, HEIF and
+ICNS parsers, under the React Native / Expo build toolchain. Sixteen are `tar` archive
+extraction and parsing defects, under the `license:check` devDependency. The
+compensating control is structural rather than procedural: **this app has no network
+layer**, issues no requests, runs no server, and parses no untrusted input except a
+user-selected import file, which has its own allowlist and adversarial test suite
 (`security/tests/import.security.spec.ts`).
 
 Full detail, per advisory, is in `security/config/audit-waivers.json`. They are listed
 there and not duplicated here so there is exactly one place to update.
 
-Disposition for 2 of the 2 is `blocked-on-upstream`: they clear when the toolchain
-ships a dependency set that resolves them. Both are the one `image-size` 1.2.1 copy
+Disposition for 18 of the 18 is `blocked-on-upstream`: they clear when the toolchain
+ships a dependency set that resolves them. Two are the one `image-size` 1.2.1 copy
 that `metro` 0.83 requires with `^1.0.2`. The fix is 2.0.3, but 2.x no longer accepts a
 file path, and metro's `Assets.js` passes one, so an override would break asset
 processing. Metro 0.88 no longer depends on `image-size`.
 
-Both lapsed on 2026-11-24 and were renewed on 2026-11-29 for 30 days, to 2026-12-29
+Those two lapsed on 2026-11-24 and were renewed on 2026-11-29 for 30 days, to 2026-12-29
 (karlgroves). The reason was re-checked, not carried over: Expo SDK 55 still pins
 `metro` 0.83. They come off when the Expo SDK upgrade in #253 lands.
+
+The other 16 are the one `tar` copy, written on 2026-12-02 for 30 days, to 2027-01-01
+(karlgroves, #258). The lockfile was first moved to `tar` 7.5.24, the newest 7.x,
+which cleared GHSA-ph3c-p786-j4rp outright; every fix for the remaining 16 is in 8.x.
+`tar` arrives only through `license-checker-rseidelsohn` → `@npmcli/arborist` →
+`pacote` and `node-gyp`, and the newest releases of both (`pacote` 22.0.1, `node-gyp`
+13.1.0) still require `^7`, so an override would force a major outside both parents'
+ranges. They are not reached here: `npm run license:check` calls
+`Arborist.loadActual()`, which reads the installed `node_modules` from disk and never
+fetches or extracts an archive. They come off when `pacote` and `node-gyp` admit `tar`
+8, or when the license check moves to a tool that does not pull them in.
+
+The same pass moved every `ws` copy to a patched release in its own major (7.5.14 and
+8.23.1), so GHSA-37g9-w4hg-h9qr needed no waiver.
 
 `npm run security:audit` fails the moment a new advisory appears that is not on that
 list, which is the property that matters.
