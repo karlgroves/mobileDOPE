@@ -123,6 +123,9 @@ ranges. They are not reached here: `npm run license:check` calls
 fetches or extracts an archive. They come off when `pacote` and `node-gyp` admit `tar`
 8, or when the license check moves to a tool that does not pull them in.
 
+All 16 were drafted by a drain worker and granted as written by karlgroves on
+2026-12-02, in review of #259.
+
 The same pass moved every `ws` copy to a patched release in its own major (7.5.14 and
 8.23.1), so GHSA-37g9-w4hg-h9qr needed no waiver.
 
