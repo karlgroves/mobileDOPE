@@ -7,7 +7,9 @@ and writes it to the benchmark fixture. See README.md for provenance.
 
 Usage (from the repository root):
 
-    python3 -I test-tools/mccoy/run_mctraj.py --pcbasic /path/to/pcbasic
+    PATH="/path/to/pcbasic-venv/bin:$PATH" python3 -I test-tools/mccoy/run_mctraj.py
+
+The interpreter is found on PATH as `pcbasic`, not taken from an argument.
 
 Writes __tests__/fixtures/mccoy/mctraj-reference.json.
 """
@@ -17,6 +19,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -141,15 +144,16 @@ def check_window(table, window):
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--pcbasic", required=True)
-    args = parser.parse_args()
+    argparse.ArgumentParser(description=__doc__).parse_args()
+    pcbasic = shutil.which("pcbasic")
+    if not pcbasic:
+        sys.exit("pcbasic is not on PATH; see test-tools/mccoy/README.md")
     verify_sources()
     with open(os.path.join(HERE, "cases.json"), encoding="utf-8") as handle:
         cases = json.load(handle)
     cond = cases["conditions"]
     window = cases["dragTableMachWindow"]
-    version = subprocess.run([args.pcbasic, "--version"], capture_output=True, text=True).stdout.split("\n")[0].strip()
+    version = subprocess.run([pcbasic, "--version"], capture_output=True, text=True).stdout.split("\n")[0].strip()
 
     runs = []
     max_double_delta = 0.0
@@ -158,12 +162,12 @@ def main():
             rows = drag_rows(model, window)
             for crosswind in (0, cond["crosswindMph"]):
                 lines = keyboard(load, model, rows, cond, crosswind)
-                _, raw, elevation = run(args.pcbasic, False, lines)
+                _, raw, elevation = run(pcbasic, False, lines)
                 table = parse(raw)
                 check_window(table, window)
                 # The same run with GW-BASIC's /d switch, to show the result
                 # does not hang on single-precision SQR/EXP/SIN/COS.
-                _, raw_d, _ = run(args.pcbasic, True, lines)
+                _, raw_d, _ = run(pcbasic, True, lines)
                 for a, b in zip(table, parse(raw_d)):
                     for key in ("heightInches", "deflectionInches", "velocityFps", "timeSeconds"):
                         max_double_delta = max(max_double_delta, abs(a[key] - b[key]))

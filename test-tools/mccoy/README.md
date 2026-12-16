@@ -70,7 +70,7 @@ those rows `it.todo` and does not invent a number.
 
 ```sh
 python3 -m venv "$TMPDIR/pcbasic" && "$TMPDIR/pcbasic/bin/pip" install pcbasic==2.0.8
-python3 -I test-tools/mccoy/run_mctraj.py --pcbasic "$TMPDIR/pcbasic/bin/pcbasic"
+PATH="$TMPDIR/pcbasic/bin:$PATH" python3 -I test-tools/mccoy/run_mctraj.py
 npx prettier --write __tests__/fixtures/mccoy/mctraj-reference.json
 ```
 
