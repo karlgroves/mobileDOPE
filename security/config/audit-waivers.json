@@ -180,6 +180,56 @@
       "owner": "karlgroves",
       "expires": "2027-01-01",
       "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-xm6h-2993-3ch9",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-16 to 2027-01-01, the expiry of the 2026-12-02 tar waivers (karlgroves, chosen 2026-12-16 when this advisory blocked the pre-push audit gate for #217). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive; this advisory needs tar extraction or decompression, which never runs here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-9hmx-4f52-v64x",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-16 to 2027-01-01, the expiry of the 2026-12-02 tar waivers (karlgroves, chosen 2026-12-16 when this advisory blocked the pre-push audit gate for #217). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive; this advisory needs tar extraction or decompression, which never runs here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-9239-v992-p74f",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-16 to 2027-01-01, the expiry of the 2026-12-02 tar waivers (karlgroves, chosen 2026-12-16 when this advisory blocked the pre-push audit gate for #217). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive; this advisory needs tar extraction or decompression, which never runs here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-16 to 2027-01-01, the expiry of the 2026-12-02 tar waivers (karlgroves, chosen 2026-12-16 when this advisory blocked the pre-push audit gate for #217). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive; this advisory needs tar extraction or decompression, which never runs here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-343g-5v7x-x325",
+      "package": "tar",
+      "severity": "high",
+      "reason": "Written 2026-12-16 to 2027-01-01, the expiry of the 2026-12-02 tar waivers (karlgroves, chosen 2026-12-16 when this advisory blocked the pre-push audit gate for #217). tar is a devDependency only, reached solely through license-checker-rseidelsohn -> @npmcli/arborist -> pacote / node-gyp; the shipped app bundle contains no tar and this repository has no code that imports it. The one tool that loads it (npm run license:check) calls Arborist.loadActual(), which reads the already-installed node_modules from disk and never fetches or extracts an archive; this advisory needs tar extraction or decompression, which never runs here. The lockfile is at tar 7.5.24, the newest 7.x; every fix for this advisory is in tar 8.x, and the newest node-gyp (13.1.0, tar ^7.5.7) and pacote (22.0.1, tar ^7.4.3) still require 7.x, so only a cross-major override outside the parents' ranges would clear it. Advisory: node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-01",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
     }
   ]
 }
