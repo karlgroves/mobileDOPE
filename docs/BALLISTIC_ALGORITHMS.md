@@ -375,18 +375,29 @@ solver output or range data for named loads.
 
 ## Validation
 
-### Test Cases
+### Benchmark against McCoy's McTraj
 
-The implementation is validated against:
+`__tests__/integration/mccoyBenchmark.test.ts` (#217) compares the solver with
+MCTRAJ.BAS, R. L. McCoy's BRL point-mass program. The program runs unmodified
+in a GW-BASIC emulator. The loads are four Hornady ELD Match factory loads
+(6.5 Creedmoor 140 gr, .308 Win 168 gr, .223 Rem 73 gr, .300 Win Mag 195 gr),
+each run with its published G1 BC and its published G7 BC. The conditions are
+ICAO sea level, 1.5 in sight height and a 100 yd zero. The test compares drop,
+velocity, time of flight and 10 mph windage every 100 yd to 1000 yd.
+`test-tools/mccoy/README.md` records the provenance and every input.
 
-- Published ballistic tables (Federal, Hornady, Sierra)
-- Known ballistic solvers (Applied Ballistics, Strelok)
-- Field DOPE data
+Measured on 2026-12-16:
 
-**Typical Accuracy:**
-
-- Within 0.1 MIL of published data at 1000 yards
-- Within 1 inch of wind drift predictions
+- **G1 agrees.** For all four loads at 1000 yd: drop within 0.15 in, velocity
+  within 0.6 ft/s, time of flight within 0.001 s and windage within 0.1 in.
+- **G7 does not agree** (#265). The G7 table in `src/utils/dragModels.ts` is
+  not the BRL G7 function. It has no transonic rise. At 1000 yd the solver
+  under-predicts drop by 39 to 117 in. With the BRL G7 table loaded, the same
+  cases pass at the same tolerances. The G7 cases run as `it.failing` until
+  #265 is fixed.
+- **Spin drift and Coriolis are not benchmarked.** McTraj computes neither,
+  and no other McCoy program computes them. Their only numeric checks are the
+  closed-form checks above (#222).
 
 ### Edge Cases
 
@@ -402,4 +413,4 @@ The solver handles:
 1. **McCoy, Robert L.** "Modern Exterior Ballistics" (1999)
 2. **Litz, Bryan.** "Applied Ballistics for Long Range Shooting" (2015)
 3. **Sierra Bullets.** "Exterior Ballistics Tables" (various)
-4. **JBM Ballistics.** Online trajectory calculator validation data
+4. **McCoy, Robert L.** MCTRAJ.BAS (rev. 02/93), via <https://jbmballistics.com/downloads.html>
