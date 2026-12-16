@@ -1,0 +1,58 @@
+{
+  "description": "Inputs for the McTraj reference runs behind __tests__/integration/mccoyBenchmark.test.ts (#217). Loads are copied from src/constants/factoryLoads.ts, which cites each manufacturer page. Every other input is a stated benchmark condition, not a measurement.",
+  "conditions": {
+    "atmosphere": "ICAO standard, sea level: McTraj option I, density ratio 1.0, 59 degF. The app solver gets 59 degF and 29.92 inHg.",
+    "sightHeightInches": 1.5,
+    "zeroRangeYards": 100,
+    "zeroHeightInches": 0,
+    "printIntervalYards": 50,
+    "terminateRangeYards": 1000,
+    "rangeWindMph": 0,
+    "crosswindMph": 10,
+    "crosswindNote": "McTraj crosswind is positive when it blows from left to right. The windy run uses +10 mph (left to right), which the app expresses as windDirection 270."
+  },
+  "dragTableMachWindow": [0.75, 2.7],
+  "dragTableMachWindowNote": "McTraj dimensions its drag table as M(50), so the 79-row G1 and 84-row G7 tables do not fit whole. The runner feeds the rows from Mach 0.75 to 2.70 (46 and 47 rows) unchanged, and fails if any run leaves that window: inside it, linear interpolation over the same rows gives the same Cd as the full table.",
+  "loads": [
+    {
+      "id": "hornady-81500",
+      "name": "Hornady 6.5 Creedmoor 140 gr ELD Match",
+      "bulletWeight": 140,
+      "muzzleVelocity": 2710,
+      "ballisticCoefficientG1": 0.646,
+      "ballisticCoefficientG7": 0.326,
+      "sourcePage": "hornady.com/ammunition/rifle/6-5-creedmoor-140-gr-eld-match",
+      "accessed": "2026-11-08"
+    },
+    {
+      "id": "hornady-80966",
+      "name": "Hornady 308 Win 168 gr ELD Match",
+      "bulletWeight": 168,
+      "muzzleVelocity": 2700,
+      "ballisticCoefficientG1": 0.523,
+      "ballisticCoefficientG7": 0.263,
+      "sourcePage": "hornady.com/ammunition/rifle/308-win-168-gr-eld-match",
+      "accessed": "2026-11-08"
+    },
+    {
+      "id": "hornady-80269",
+      "name": "Hornady 223 Rem 73 gr ELD Match",
+      "bulletWeight": 73,
+      "muzzleVelocity": 2790,
+      "ballisticCoefficientG1": 0.398,
+      "ballisticCoefficientG7": 0.2,
+      "sourcePage": "hornady.com/ammunition/rifle/223-rem-73-gr-eld-match",
+      "accessed": "2026-11-08"
+    },
+    {
+      "id": "hornady-82180",
+      "name": "Hornady 300 Win Mag 195 gr ELD Match",
+      "bulletWeight": 195,
+      "muzzleVelocity": 2930,
+      "ballisticCoefficientG1": 0.584,
+      "ballisticCoefficientG7": 0.292,
+      "sourcePage": "hornady.com/ammunition/rifle/300-win-mag-195-gr-eld-match",
+      "accessed": "2026-11-08"
+    }
+  ]
+}
