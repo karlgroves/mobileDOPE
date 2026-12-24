@@ -26,6 +26,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- `es-toolkit` moves from 1.47.0 to 1.53.1 by a lockfile-only update, clearing
+  GHSA-mc5p-3gj7-h877 (high; `template` code injection). It is a development
+  dependency, reached through commitlint.
+- `parse5` 7.3.0 (GHSA-wp8c-jm64-5g84, high) is waived until 2027-01-22. It is a
+  development dependency under `jest-expo`'s `jsdom`, and the fix is outside the
+  range `jsdom` 20 accepts (#267).
 - `cross-spawn` moves from 7.0.6 to 7.1.2 by a lockfile-only update, clearing
   GHSA-ghv9-86vm-4v8m (critical; command injection when spawning batch files on
   Windows). It is the only copy in the tree, reached through build and test
