@@ -88,12 +88,13 @@ because it also destroys the record of what was and was not examined.
 
 ## Current register
 
-### npm audit — 18 advisories, expire 2026-12-29 and 2027-01-01
+### npm audit — 24 advisories, expire 2026-12-29, 2027-01-01 and 2027-01-22
 
-All 18 are transitive through build or development tooling, in code paths the shipped
+All 24 are transitive through build or development tooling, in code paths the shipped
 app does not reach. Two are DoS-class infinite loops in the `image-size` JXL, HEIF and
-ICNS parsers, under the React Native / Expo build toolchain. Sixteen are `tar` archive
-extraction and parsing defects, under the `license:check` devDependency. The
+ICNS parsers, under the React Native / Expo build toolchain. Twenty-one are `tar` archive
+extraction and parsing defects, under the `license:check` devDependency. One is
+a `parse5` parsing defect, under the Jest devDependencies. The
 compensating control is structural rather than procedural: **this app has no network
 layer**, issues no requests, runs no server, and parses no untrusted input except a
 user-selected import file, which has its own allowlist and adversarial test suite
@@ -102,7 +103,7 @@ user-selected import file, which has its own allowlist and adversarial test suit
 Full detail, per advisory, is in `security/config/audit-waivers.json`. They are listed
 there and not duplicated here so there is exactly one place to update.
 
-Disposition for 18 of the 18 is `blocked-on-upstream`: they clear when the toolchain
+Disposition for 24 of the 24 is `blocked-on-upstream`: they clear when the toolchain
 ships a dependency set that resolves them. Two are the one `image-size` 1.2.1 copy
 that `metro` 0.83 requires with `^1.0.2`. The fix is 2.0.3, but 2.x no longer accepts a
 file path, and metro's `Assets.js` passes one, so an override would break asset
@@ -126,8 +127,22 @@ fetches or extracts an archive. They come off when `pacote` and `node-gyp` admit
 All 16 were drafted by a drain worker and granted as written by karlgroves on
 2026-12-02, in review of #259.
 
+Five more on the same `tar` copy were published after that review and blocked the
+pre-push audit gate on 2026-12-16: GHSA-xm6h-2993-3ch9, GHSA-9hmx-4f52-v64x,
+GHSA-9239-v992-p74f, GHSA-5qxq-cgm8-6j7r and GHSA-343g-5v7x-x325. All five are
+memory or CPU exhaustion during extraction or decompression, which
+`Arborist.loadActual()` never performs. Every fix is again in 8.x only. karlgroves
+chose on 2026-12-16 to waive them to the same expiry, 2027-01-01, with the same
+reasoning and the same removal condition as the other 16.
+
 The same pass moved every `ws` copy to a patched release in its own major (7.5.14 and
 8.23.1), so GHSA-37g9-w4hg-h9qr needed no waiver.
+
+One is `parse5` 7.3.0 (GHSA-wp8c-jm64-5g84), written on 2026-12-23 for 30 days, to
+2027-01-22 (karlgroves). It arrives only through `jest-expo` →
+`jest-environment-jsdom` → `jsdom` 20, is absent from the exported iOS and Android
+bundles, and is not exercised: neither Jest project uses a `jsdom` environment. It
+comes off when that chain admits `parse5` 8.1.1 or later (#267).
 
 `npm run security:audit` fails the moment a new advisory appears that is not on that
 list, which is the property that matters.
