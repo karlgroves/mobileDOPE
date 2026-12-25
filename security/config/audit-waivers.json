@@ -230,6 +230,16 @@
       "owner": "karlgroves",
       "expires": "2027-01-01",
       "tracking": "https://github.com/karlgroves/mobileDOPE/issues/258"
+    },
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "severity": "high",
+      "reason": "Written 2026-12-23 for 30 days (karlgroves). parse5 7.3.0 is a devDependency only, reached solely through jest-expo -> jest-environment-jsdom -> jsdom 20 (and @types/jsdom). The shipped app bundle contains no parse5: source maps of `expo export` for iOS and Android on 2026-12-23 list no parse5 or jsdom module, and this repository has no code that imports either. Jest here runs testEnvironment 'node' (unit) and React Native's node-based environment (components), and no test file selects jsdom, so no test parses HTML with it, and nothing hands it untrusted input. The only fix is parse5 8.1.1, outside the ^7 range jsdom 20 requires. Advisory: parse5: denial of service through incorrect low-surrogate pairing",
+      "disposition": "blocked-on-upstream",
+      "owner": "karlgroves",
+      "expires": "2027-01-22",
+      "tracking": "https://github.com/karlgroves/mobileDOPE/issues/267"
     }
   ]
 }
