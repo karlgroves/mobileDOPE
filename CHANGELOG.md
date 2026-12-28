@@ -26,6 +26,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- `es-toolkit` moves from 1.47.0 to 1.53.1 by a lockfile-only update, clearing
+  GHSA-mc5p-3gj7-h877 (high; `template` code injection). It is a development
+  dependency, reached through commitlint.
+- `parse5` 7.3.0 (GHSA-wp8c-jm64-5g84, high) is waived until 2027-01-22. It is a
+  development dependency under `jest-expo`'s `jsdom`, and the fix is outside the
+  range `jsdom` 20 accepts (#267).
 - `cross-spawn` moves from 7.0.6 to 7.1.2 by a lockfile-only update, clearing
   GHSA-ghv9-86vm-4v8m (critical; command injection when spawning batch files on
   Windows). It is the only copy in the tree, reached through build and test
@@ -35,16 +41,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `npm audit`, is replaced by an override to `zod` 4.6.7. No 3.x release fixes
   the advisory. Its waiver, expired on 2026-11-24, is removed rather than
   renewed.
-- The two `image-size` waivers (GHSA-5p2g-fcmc-qvqq, GHSA-w3rx-r6r6-pgpr),
-  expired on 2026-11-24, are renewed for 30 days to 2026-12-29. Expo SDK 55 pins
-  `metro` 0.83, which needs the `image-size` 1.x file-path API, so no override
-  fixes them. The Expo SDK upgrade that removes `image-size` is #253.
+- `metro` moves from 0.83.7 to 0.83.8 by a lockfile-only update, which removes
+  `image-size` from the tree and clears GHSA-5p2g-fcmc-qvqq and
+  GHSA-w3rx-r6r6-pgpr (high; denial of service). Both waivers are removed.
 - Every `ws` copy moves to a patched release in its own major (7.5.14, 8.23.1),
   clearing GHSA-37g9-w4hg-h9qr, and `tar` moves to 7.5.24, clearing
-  GHSA-ph3c-p786-j4rp. The other 16 `tar` advisories are fixed only in `tar` 8,
+  GHSA-ph3c-p786-j4rp. 16 other `tar` advisories are fixed only in `tar` 8,
   which neither `pacote` nor `node-gyp` admits yet; they are waived for 30 days
   to 2027-01-01, because `tar` is reached only by `npm run license:check`, which
   reads installed packages and never extracts an archive (#258).
+- Five more `tar` advisories, published after those (GHSA-xm6h-2993-3ch9,
+  GHSA-9hmx-4f52-v64x, GHSA-9239-v992-p74f, GHSA-5qxq-cgm8-6j7r,
+  GHSA-343g-5v7x-x325; high), are waived to the same date for the same reason.
+  That makes 21 waived `tar` advisories (#258).
 
 ## [1.2.0] - 2026-11-09
 
