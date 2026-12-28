@@ -52,8 +52,10 @@ those rows `it.todo` and does not invent a number.
   `pip install pcbasic==2.0.8`.
 - The runner uses GW-BASIC's default precision: `--double=False`, which means
   single-precision `SQR`, `EXP`, `SIN` and `COS`. It also re-runs every case
-  with `--double=True` (GW-BASIC's `/d` switch). No printed value changed. The
-  fixture records this as `maxDeltaWithDoubleSwitch: 0`.
+  with `--double=True` (GW-BASIC's `/d` switch). No value the benchmark compares
+  (height, deflection, velocity, time) changed, and the fixture records this as
+  `maxDeltaWithDoubleSwitch: 0`. Other printed values can differ in the last
+  digit: the runner does not compare them.
 - `run_mctraj.py` types McTraj's prompts from `cases.json`. It reads the table
   McTraj prints and writes `__tests__/fixtures/mccoy/mctraj-reference.json`.
   The fixture keeps the exact keyboard input of every run.
