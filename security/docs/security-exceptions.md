@@ -40,7 +40,7 @@ Apart from `parse5`, added on 2026-12-28, the list was four entries longer until
 was tested this way. `@xmldom/xmldom`, `fast-uri` and both `js-yaml` majors all resolve to patched
 versions with no override at all, because `@expo/plist`, `ajv`,
 `@istanbuljs/load-nyc-config`, `cosmiconfig`, `@expo/xcpretty` and `@eslint/eslintrc`
-already allow them. Only `markdownlint-cli2`'s exact pin genuinely blocks npm.
+already allow them. Only `markdownlint-cli2`'s exact pin and `jsdom`'s `^7` range genuinely block npm.
 
 Drop an entry once the parent's own range admits the patched version — an override
 that is no longer doing anything is the same kind of rot as a stale waiver, and

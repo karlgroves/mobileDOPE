@@ -65,6 +65,11 @@ describe('the security register matches the waiver file', () => {
     for (const stated of statedTotals()) {
       expect(stated).toBe(waivers.length);
     }
+
+    if (waivers.length === 0) {
+      // Nothing is waived, so no sentence may still describe waived advisories.
+      expect(register).not.toMatch(/All \d+ are transitive through/);
+    }
   });
 
   it('names every expiry date the waiver file actually uses', () => {
