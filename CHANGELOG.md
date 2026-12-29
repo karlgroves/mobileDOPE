@@ -26,6 +26,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- No npm audit waiver is left; all 18 are removed because the advisories are
+  fixed. A lockfile update moves `metro` to 0.83.8, which drops `image-size`
+  (two waivers, #253). `license-checker-rseidelsohn` is pinned to 4.4.2, which
+  drops `tar` (16 waivers, #258).
+- `node-forge` moves to 1.6.0 (GHSA-q5xr-2c22-5qfr) and `es-toolkit` to 1.54.0
+  (GHSA-mc5p-3gj7-h877) by lockfile update. `parse5` is overridden to 8.1.1
+  (GHSA-wp8c-jm64-5g84); only Jest's unused `jsdom` environment reaches it.
 - `cross-spawn` moves from 7.0.6 to 7.1.2 by a lockfile-only update, clearing
   GHSA-ghv9-86vm-4v8m (critical; command injection when spawning batch files on
   Windows). It is the only copy in the tree, reached through build and test

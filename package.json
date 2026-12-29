@@ -109,7 +109,7 @@
     "js-yaml": "5.4.0",
     "jscpd": "5.2.1",
     "knip": "6.34.0",
-    "license-checker-rseidelsohn": "5.0.1",
+    "license-checker-rseidelsohn": "4.4.2",
     "lint-staged": "^16.2.7",
     "markdownlint-cli2": "0.23.3",
     "npm-run-all2": "9.0.1",
@@ -132,6 +132,7 @@
       "jiti": "~2.6.1"
     },
     "markdown-it": "~15.0.3",
+    "parse5": "^8.1.1",
     "smol-toml": "^1.8.0",
     "zod": "4.6.7"
   },

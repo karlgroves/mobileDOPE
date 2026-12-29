@@ -49,16 +49,26 @@ const statedCount = (pattern: RegExp, group = 1): number => {
 /** Every count the register states about the *size* of the npm-audit waiver list. */
 const statedTotals = (): number[] => [
   statedCount(/### npm audit — (\d+) advisories/),
-  statedCount(/All (\d+) are transitive through/),
-  // The disposition sentence states the total as well as the split, so the
-  // two cannot be updated independently of each other.
-  statedCount(/Disposition for (\d+) of the (\d+) is/, 2),
+  // An empty register has nothing to describe, so only the heading states a total.
+  ...(waivers.length === 0
+    ? []
+    : [
+        statedCount(/All (\d+) are transitive through/),
+        // The disposition sentence states the total as well as the split, so the
+        // two cannot be updated independently of each other.
+        statedCount(/Disposition for (\d+) of the (\d+) is/, 2),
+      ]),
 ];
 
 describe('the security register matches the waiver file', () => {
   it('states the number of waivers actually on file, everywhere it states one', () => {
     for (const stated of statedTotals()) {
       expect(stated).toBe(waivers.length);
+    }
+
+    if (waivers.length === 0) {
+      // Nothing is waived, so no sentence may still describe waived advisories.
+      expect(register).not.toMatch(/All \d+ are transitive through/);
     }
   });
 
@@ -68,6 +78,12 @@ describe('the security register matches the waiver file', () => {
     // expires sooner -- which would have scheduled the review of the one
     // time-critical entry two and a half weeks late. A date is a promise about
     // when someone looks again; it is worth the same guard as the count.
+    if (waivers.length === 0) {
+      // Nothing on file, so the heading must not promise a review date.
+      expect(register).not.toMatch(/### npm audit — \d+ advisories, expire/);
+      return;
+    }
+
     const heading = /### npm audit — \d+ advisories, expire ([^\n]+)/.exec(register);
     if (!heading) {
       throw new Error(
@@ -88,6 +104,11 @@ describe('the security register matches the waiver file', () => {
     // decision. So the split is guarded too, not just the total. It is not
     // pinned below the total: when the last `fixable-now` waiver is fixed
     // (undici, 6.29.1) every remaining one is blocked on upstream.
+    if (waivers.length === 0) {
+      expect(register).not.toMatch(/Disposition for \d+ of the \d+ is/);
+      return;
+    }
+
     expect(statedCount(/Disposition for (\d+) of the (\d+) is/)).toBe(blockedOnUpstream);
   });
 
