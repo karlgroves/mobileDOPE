@@ -102,10 +102,9 @@ See `PRIVACY.md`.
 
 `security:audit` is no longer advisory. It runs `scripts/security-audit.mjs`, which
 fails on any high or critical advisory that is not individually waived in
-`security/config/audit-waivers.json`, and on any waiver that has expired. The 26
-current advisories are all transitive through the Expo/Metro build toolchain and are
-waived with a reason, an owner and a 90-day expiry — so a **new** one fails the build
-immediately rather than disappearing into the existing debt. See
+`security/config/audit-waivers.json`, and on any waiver that has expired. No advisory
+is waived at present. A waiver needs a reason, an owner and an expiry of at most 90
+days. See
 [`security/docs/security-exceptions.md`](./security/docs/security-exceptions.md).
 
 `npm run lint` carries `--max-warnings=625`, a ratchet: warnings may only go down.
